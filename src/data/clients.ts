@@ -1,0 +1,28 @@
+export type Client = { name: string; sector: "government" | "corporate" | "education" };
+
+export const CLIENTS: Client[] = [
+  { name: "B.H.E.L.", sector: "government" },
+  { name: "DGCEI", sector: "government" },
+  { name: "National Research Centre on Camel", sector: "government" },
+  { name: "Department of Post India", sector: "government" },
+  { name: "Rajasthan High Court", sector: "government" },
+  { name: "RRVPNL", sector: "government" },
+  { name: "RAJCOMP", sector: "government" },
+  { name: "RSMM", sector: "government" },
+  { name: "Rajasthan University", sector: "education" },
+  { name: "Kotek Mahindra Life Insurance", sector: "corporate" },
+  { name: "Bajaj Allianz Life Insurance", sector: "corporate" },
+  { name: "Tata Indicom", sector: "corporate" },
+  { name: "Shree Ram Overseas", sector: "corporate" },
+  { name: "Sodhi Exports", sector: "corporate" },
+  { name: "R.S. Industries", sector: "corporate" },
+  { name: "Kapoor Rug Gallery", sector: "corporate" },
+  { name: "Panchsheel Colonizers Pvt. Ltd.", sector: "corporate" },
+  { name: "R.S. Power System", sector: "corporate" },
+  { name: "Shree Fats & Proteins Pvt. Ltd.", sector: "corporate" },
+  { name: "S.K. Choudhary Education Trust", sector: "education" },
+  { name: "Hulasi Metals Pvt. Ltd.", sector: "corporate" },
+  { name: "Grosswood Resort Pvt. Ltd.", sector: "corporate" },
+  { name: "JVL Agrofoods", sector: "corporate" },
+  { name: "Indigo Carpets & Textile", sector: "corporate" },
+];
