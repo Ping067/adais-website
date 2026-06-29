@@ -95,7 +95,7 @@ function About() {
               {[
                 { v: "₹5–25 Cr", l: "Annual Turnover" },
                 { v: "5000+", l: "Clients Served" },
-                { v: "20+", l: "Years Strong" },
+                { v: "21+", l: "Years Strong" },
               ].map((s) => (
                 <div key={s.l}>
                   <p className="font-display text-2xl font-extrabold text-cyan">{s.v}</p>

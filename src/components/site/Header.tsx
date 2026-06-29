@@ -6,8 +6,8 @@ import adisLogo from "@/assets/adis-logo.png";
 
 const LINKS = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
   { to: "/products", label: "Products" },
+  { to: "/about", label: "About Us" },
   { to: "/services", label: "Services" },
   { to: "/clientele", label: "Clientele" },
   { to: "/contact", label: "Contact Us" },
@@ -44,17 +44,29 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
-          {LINKS.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition hover:text-cyan"
-              activeProps={{ className: "text-cyan" }}
-              activeOptions={{ exact: l.to === "/" }}
-            >
-              {l.label}
-            </Link>
-          ))}
+          {LINKS.map((l) =>
+  l.label === "Contact Us" ? (
+    <a
+      key={l.label}
+      href="https://wa.me/919694090400?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition hover:text-cyan"
+    >
+      {l.label}
+    </a>
+  ) : (
+    <Link
+      key={l.to}
+      to={l.to}
+      className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition hover:text-cyan"
+      activeProps={{ className: "text-cyan" }}
+      activeOptions={{ exact: l.to === "/" }}
+    >
+      {l.label}
+    </Link>
+  )
+)}
           <Link
   to="/contact"
   className="ml-3 inline-flex items-center gap-1 rounded-xl px-4 py-2 text-sm font-semibold text-white backdrop-blur-md border border-white/10 transition-all hover:scale-105"
@@ -102,18 +114,29 @@ export function Header() {
                 </button>
               </div>
               <nav className="flex flex-col gap-1">
-                {LINKS.map((l) => (
-                  <Link
-                    key={l.to}
-                    to={l.to}
-                    onClick={() => setOpen(false)}
-                    className="rounded-lg px-3 py-3 text-base font-medium text-foreground/80 hover:bg-muted"
-                    activeProps={{ className: "bg-muted text-cyan" }}
-                    activeOptions={{ exact: l.to === "/" }}
-                  >
-                    {l.label}
-                  </Link>
-                ))}
+                {LINKS.map((l) =>
+  l.label === "Contact Us" ? (
+    <a
+      key={l.label}
+      href="https://wa.me/919694090400?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition hover:text-cyan"
+    >
+      {l.label}
+    </a>
+  ) : (
+    <Link
+      key={l.to}
+      to={l.to}
+      className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition hover:text-cyan"
+      activeProps={{ className: "text-cyan" }}
+      activeOptions={{ exact: l.to === "/" }}
+    >
+      {l.label}
+    </Link>
+  )
+)}
                 <Link
                   to="/contact"
                   onClick={() => setOpen(false)}

@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       { title: "ADIS — Premium Office Printing & Interior Solutions in Rajasthan" },
       { name: "description", content: "Authorised Wholesale Trader & Distributor of Konica Minolta, HP, RISO & Godrej Interio. Serving Rajasthan since 2005." },
       { property: "og:title", content: "ADIS — Premium Office Printing Solutions" },
-      { property: "og:description", content: "Authorised distributor for Konica Minolta, HP, RISO, Godrej Interio. Under 30-minute service response across Rajasthan." },
+      { property: "og:description", content: "Authorised distributor for Konica Minolta, HP, RISO, Godrej Interio. Minimum service response time across Rajasthan." },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
@@ -50,10 +50,10 @@ const features = [
 ];
 
 const productCategories = [
-  { name: "Konica Minolta Colour MFD", desc: "Advanced A3 colour multifunction devices delivering exceptional print quality, productivity and workflow efficiency.", img: imgKmMfpClr, tag: "Konica Minolta", logo: konicalogobg },
-  { name: "Konica Minolta Monochrome MFD", desc: "High-performance monochrome multifunction systems designed for reliable, cost-effective document management.", img: imgKmColor, tag: "Konica Minolta", logo: konicalogobg },
-  { name: "Konica Minolta Enterprise A4 Devices", desc: "Compact A4 printers and multifunction devices built for demanding workgroups and enterprise environments.", img: imgKmBw, tag: "Konica Minolta", logo: konicalogobg },
-  { name: "Konica Minolta Production Printers", desc: "Professional digital production presses engineered for commercial printing, CRDs and high-volume output.", img: imgCopier, tag: "Konica Minolta", logo: konicalogobg  },
+  { name: "Konica Minolta Colour MFD", desc: "High-quality A3 colour printing with fast, reliable performance.", img: imgKmMfpClr, tag: "Konica Minolta", logo: konicalogobg },
+  { name: "Konica Minolta Monochrome MFD", desc: "Fast monochrome multifunction printers for everyday business needs.", img: imgKmColor, tag: "Konica Minolta", logo: konicalogobg },
+  { name: "Konica Minolta Enterprise A4 Devices", desc: "Compact A4 printers and MFDs built for modern workplaces.", img: imgKmBw, tag: "Konica Minolta", logo: konicalogobg },
+  { name: "Konica Minolta Production Printers", desc: "High-speed digital presses for commercial and production printing.", img: imgCopier, tag: "Konica Minolta", logo: konicalogobg  },
   { name: "HP Multifunction Printers", desc: "Enterprise-grade LaserJet MFP fleet solutions.", img: imgHpMfp, tag: "HP", logo: hplogobg },
   { name: "HP DesignJet Plotters", desc: "Wide-format CAD & architectural plotting.", img: T650, tag: "HP", logo: hplogobg }, 
   { name: "RISO Digital Duplicators", desc: "Ultra-fast, low-cost-per-page bulk printing.", img: imgRiso, tag: "RISO", logo: risologobg },
@@ -113,8 +113,8 @@ style={{
                 Explore Products
                 <ArrowRight size={18} className="transition group-hover:translate-x-1" />
               </Link>
-              <Link
-  to="/contact"
+              <a
+  href="tel:+919694090400"
   className="ml-3 inline-flex items-center gap-1 rounded-xl px-4 py-2 text-sm font-semibold text-white backdrop-blur-md border border-white/10 transition-all hover:scale-105"
   style={{
     background:
@@ -122,8 +122,8 @@ style={{
     boxShadow: "0 4px 20px rgba(0,132,255,0.35)"
   }}
 >
-  Get a Quote
-</Link>
+  Contact Us
+</a>
             </div>
           </motion.div>
 
@@ -160,56 +160,6 @@ style={{
               </motion.div>
             </div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="bg-background py-16">
-        <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          {[
-            { v: 20, suffix: "+", l: "Years Experience" },
-            { v: 5000, suffix: "+", l: "Happy Clients" },
-            { v: 8, suffix: "+", l: "Product Categories" },
-            { v: 30, prefix: "<", suffix: " Min", l: "Service Response" },
-          ].map((s, i) => (
-            <Reveal key={i} delay={i * 0.1}>
-              <div className="group relative rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition hover:border-electric/40 hover:shadow-[var(--shadow-glow)]">
-                <div className="font-display text-4xl font-extrabold text-foreground md:text-5xl">
-                  {s.prefix ?? ""}<Counter to={s.v} suffix={s.suffix} />
-                </div>
-                <p className="mt-1 text-sm font-medium text-muted-foreground">{s.l}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* WHY US */}
-      <section className="bg-surface py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-semibold uppercase tracking-widest text-electric">Why Choose Us</span>
-            <h2 className="mt-3 font-display text-4xl font-extrabold text-foreground md:text-5xl">
-              Why Businesses Trust ADIS
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              Two decades of trusted partnerships with India's most demanding institutions.
-            </p>
-          </Reveal>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {features.map((f, i) => (
-              <Reveal key={f.title} delay={i * 0.05}>
-                <div className="group h-full rounded-2xl border border-border bg-card p-7 transition duration-300 hover:-translate-y-2 hover:border-electric/30 hover:shadow-[var(--shadow-glow)]">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-electric to-cyan text-white shadow-md transition group-hover:scale-110">
-                    <f.icon size={22} />
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-bold text-foreground">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -291,6 +241,65 @@ style={{
           </div>
         </div>
       </section>
+
+
+      {/* STATS */}
+      <section className="bg-background py-16">
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+          {[
+            { v: 21, suffix: "+", l: "Years Experience" },
+            { v: 6000, suffix: "+", l: "Happy Clients" },
+            { v: 4, suffix: "", l: "Authorised Brand Partners" },
+            { text: "Minimum", l: "Service Response" },
+          ].map((s, i) => (
+            <Reveal key={i} delay={i * 0.1}>
+              <div className="group relative rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition hover:border-electric/40 hover:shadow-[var(--shadow-glow)]">
+                <div className="font-display text-4xl font-extrabold text-foreground md:text-5xl">
+                  {s.prefix ?? ""}{s.text ? (
+  s.text
+) : (
+  <>
+    {s.prefix ?? ""}
+    <Counter to={s.v} suffix={s.suffix} />
+  </>
+)}
+                </div>
+                <p className="mt-1 text-sm font-medium text-muted-foreground">{s.l}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* WHY US */}
+      <section className="bg-surface py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-semibold uppercase tracking-widest text-electric">Why Choose Us</span>
+            <h2 className="mt-3 font-display text-4xl font-extrabold text-foreground md:text-5xl">
+              Why Businesses Trust ADIS
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Two decades of trusted partnerships with India's most demanding institutions.
+            </p>
+          </Reveal>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {features.map((f, i) => (
+              <Reveal key={f.title} delay={i * 0.05}>
+                <div className="group h-full rounded-2xl border border-border bg-card p-7 transition duration-300 hover:-translate-y-2 hover:border-electric/30 hover:shadow-[var(--shadow-glow)]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-electric to-cyan text-white shadow-md transition group-hover:scale-110">
+                    <f.icon size={22} />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold text-foreground">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       {/* BRANDS MARQUEE */}
       <section className="overflow-hidden bg-navy-deep py-14">
@@ -378,17 +387,17 @@ style={{
             <p className="mt-4 text-white/80">
               Get personalised recommendations from our certified experts.
             </p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-white backdrop-blur-md border border-white/10 transition-all duration-300 hover:scale-105"
-style={{
-  background: "linear-gradient(135deg, rgba(0,132,255,0.95), rgba(0,212,255,0.95))",
-  boxShadow:
-    "0 0 12px rgba(0,132,255,0.35), 0 0 24px rgba(0,212,255,0.25), 0 8px 24px rgba(0,132,255,0.30)"
-}}
-            >
-              Request a Free Quote <ArrowRight size={16} />
-            </Link>
+            <a
+  href="tel:+919694090400"
+  className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-white backdrop-blur-md border border-white/10 transition-all duration-300 hover:scale-105"
+  style={{
+    background: "linear-gradient(135deg, rgba(0,132,255,0.95), rgba(0,212,255,0.95))",
+    boxShadow:
+      "0 0 12px rgba(0,132,255,0.35), 0 0 24px rgba(0,212,255,0.25), 0 8px 24px rgba(0,132,255,0.30)"
+  }}
+>
+  Contact Us
+</a>
           </Reveal>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, Phone, MapPin, Facebook, Linkedin, Twitter } from "lucide-react";
+import { Mail, Phone, MapPin, Facebook, Linkedin, Twitter, MessageCircle, Instagram } from "lucide-react";
 import adisLogo from "@/assets/adis-logo.png";
 
 export function Footer() {
@@ -19,16 +19,44 @@ export function Footer() {
             Powering Businesses with World-Class Printing Solutions across Rajasthan since 2005.
           </p>
           <div className="mt-5 flex gap-3">
-            {[Facebook, Linkedin, Twitter].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 transition hover:bg-electric"
-                aria-label="social"
-              >
-                <Icon size={16} />
-              </a>
-            ))}
+            {[
+  {
+  Icon: Phone,
+  href: "tel:+919694090400",
+  label: "Call",
+  },            
+  {
+    Icon: MessageCircle,
+    href: "https://wa.me/919694090400?text=Hi,%20I%20would%20like%20to%20know%20more%20about%20your%20services",
+    label: "WhatsApp",
+  },
+  {
+    Icon: Facebook,
+    href: "https://www.facebook.com/profile.php?id=61591560207653/",
+    label: "Facebook",
+  },
+  {
+    Icon: Instagram,
+    href: "https://instagram.com/adaisindia",
+    label: "Instagram",
+  },
+  {
+    Icon: Twitter,
+    href: "https://x.com/AbhinavDigitalX",
+    label: "Twitter",
+  },
+].map(({ Icon, href, label }) => (
+  <a
+    key={label}
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 transition hover:bg-electric"
+    aria-label={label}
+  >
+    <Icon size={16} />
+  </a>
+))}
           </div>
         </div>
 
@@ -74,7 +102,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-foreground/60 sm:flex-row sm:px-6 lg:px-8">
-          <p>© 2025 Abhinav Digital And Interior Solutions Private Limited. All Rights Reserved.</p>
+          <p>© 2026 Abhinav Digital And Interior Solutions Private Limited. All Rights Reserved.</p>
           <p>GST: 08AAJCA2408G1ZX · CIN: U30007RJ2011PTC034337</p>
         </div>
       </div>
